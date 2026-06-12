@@ -1,0 +1,9 @@
+services:
+  voice-to-text:
+    build: .
+    container_name: voice-to-text
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.production
