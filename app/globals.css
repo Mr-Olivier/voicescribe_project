@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0b0f14;
+  --surface: #131922;
+  --surface-light: #1c2530;
+  --text-primary: #e6edf3;
+  --text-muted: #8b98a5;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+}
+
+/* Pulsing ring animation for the record button */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 168, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(34, 211, 168, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 168, 0);
+  }
+}
+
+.recording-pulse {
+  animation: pulse-ring 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Simple bouncing equalizer bars while transcribing */
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  animation: eq-bounce 0.9s ease-in-out infinite;
+}
